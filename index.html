@@ -31,7 +31,6 @@
     } from 'https://esm.sh/lucide-react@0.292.0';
 
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzj9_z2nWQsYwkiSDd7j1G1G3VUKDHYVSsy1HYx3BKsb7e4y4nzrXFxURzaoK1vi9t4/exec";
-
     const EXIT_QR_PASSWORD = '9028';
 
     const getSafeArray = (key) => {
@@ -55,7 +54,7 @@
     function App() {
       const initialExitMode = new URLSearchParams(window.location.search).get('mode') === 'exit';
 
-      const [currentDate, setCurrentDate] = useState(new Date());
+      const [currentDate] = useState(new Date());
       const [name, setName] = useState('');
       const [location, setLocation] = useState('');
       const [contact, setContact] = useState('');
@@ -127,10 +126,6 @@
           setExitGateError('비밀번호가 올바르지 않습니다.');
           setExitPassword('');
         }
-      };
-
-      const handleExitGateClose = () => {
-        window.location.href = window.location.origin + window.location.pathname;
       };
 
       const sanitizeServerData = (data) => {
@@ -535,7 +530,6 @@
 
       const handleProxyLeave = () => {
         if (!pId) return;
-
         const now = new Date();
         const leaveTimeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
         const proxyRecord = safeRecords.find(r => r.id === pId);
@@ -649,7 +643,6 @@
 
       const myRecord = safeRecords.find(r => r.id === myRecordId);
       const displayUsers = [...safeRecords].sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
-
       const showForm = !myRecord || myRecord.isLeft || isEditing;
       const amILatest = myRecord && !myRecord.isLeft && myRecord.time === latestTime;
 
@@ -713,23 +706,13 @@
                 </div>
               </div>
 
-              <div className="flex gap-2">
-                <button
-                  onClick={handleExitGateClose}
-                  className="flex-1 bg-stone-100 text-stone-500 font-bold text-lg py-3 rounded-xl hover:bg-stone-200 transition-colors"
-                >
-                  일반 화면
-                </button>
+              <div>
                 <button
                   onClick={handleExitGateSubmit}
-                  className="flex-1 bg-rose-500 text-white font-bold text-lg py-3 rounded-xl hover:bg-rose-600 transition-colors shadow-md"
+                  className="w-full bg-rose-500 text-white font-bold text-lg py-3 rounded-xl hover:bg-rose-600 transition-colors shadow-md"
                 >
                   입장
                 </button>
-              </div>
-
-              <div className="mt-5 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-amber-700 text-sm font-bold leading-relaxed">
-                이 비밀번호는 QR 동선 분리를 위한 간단한 게이트입니다.
               </div>
 
               <div className="mt-6 text-xs text-stone-400 leading-relaxed font-bold">
@@ -1168,17 +1151,13 @@
 
                 <div className="space-y-3">
                   <div className="flex bg-emerald-50/50 rounded-2xl border-2 border-emerald-100 overflow-hidden focus-within:border-emerald-300 transition-all">
-                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500">
-                      <User className="w-5 h-5" />
-                    </div>
+                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500"><User className="w-5 h-5" /></div>
                     <input type="text" placeholder="이름 (필수)" className="w-full bg-transparent p-3 outline-none text-stone-700 font-bold text-lg" value={pName} onChange={(e) => setPName(e.target.value)} />
                   </div>
 
                   <div className="flex gap-2">
                     <div className="flex-1 flex bg-emerald-50/50 rounded-2xl border-2 border-emerald-100 overflow-hidden focus-within:border-emerald-300 transition-all">
-                      <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500">
-                        <Clock className="w-5 h-5" />
-                      </div>
+                      <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500"><Clock className="w-5 h-5" /></div>
                       <select className="w-full bg-transparent p-3 outline-none text-stone-700 font-bold text-lg cursor-pointer" value={pHour} onChange={(e) => setPHour(e.target.value)}>
                         {hourOptions.map(h => <option key={h} value={h}>{h}시</option>)}
                       </select>
@@ -1192,23 +1171,17 @@
                   </div>
 
                   <div className="flex bg-emerald-50/50 rounded-2xl border-2 border-emerald-100 overflow-hidden focus-within:border-emerald-300 transition-all">
-                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500">
-                      <Phone className="w-5 h-5" />
-                    </div>
+                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500"><Phone className="w-5 h-5" /></div>
                     <input type="text" placeholder="연락처 (필수)" className="w-full bg-transparent p-3 outline-none text-stone-700 text-lg" value={pContact} onChange={(e) => setPContact(e.target.value)} onBlur={(e) => setPContact(formatPhoneNumber(e.target.value))} />
                   </div>
 
                   <div className="flex bg-emerald-50/50 rounded-2xl border-2 border-emerald-100 overflow-hidden focus-within:border-emerald-300 transition-all">
-                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500">
-                      <MapPin className="w-5 h-5" />
-                    </div>
+                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500"><MapPin className="w-5 h-5" /></div>
                     <input type="text" placeholder="교실/부서 (선택)" className="w-full bg-transparent p-3 outline-none text-stone-700 text-lg" value={pLocation} onChange={(e) => setPLocation(e.target.value)} />
                   </div>
 
                   <div className="flex bg-emerald-50/50 rounded-2xl border-2 border-emerald-100 overflow-hidden focus-within:border-emerald-300 transition-all">
-                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500">
-                      <MessageSquare className="w-5 h-5" />
-                    </div>
+                    <div className="px-4 flex items-center bg-emerald-100/50 text-emerald-500"><MessageSquare className="w-5 h-5" /></div>
                     <input type="text" placeholder="메모 (선택)" className="w-full bg-transparent p-3 outline-none text-stone-700 text-lg" value={pMemo} onChange={(e) => setPMemo(e.target.value)} />
                   </div>
                 </div>
@@ -1235,9 +1208,7 @@
           {showPasswordModal && (
             <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
               <div className="bg-white rounded-[2rem] p-6 lg:p-8 w-full max-w-sm shadow-2xl relative animate-in zoom-in border-4 border-rose-100 text-center">
-                <div className="inline-block p-3 bg-rose-50 rounded-full mb-3">
-                  <AlertCircle className="w-8 h-8 text-rose-400" />
-                </div>
+                <div className="inline-block p-3 bg-rose-50 rounded-full mb-3"><AlertCircle className="w-8 h-8 text-rose-400" /></div>
                 <h3 className="text-2xl font-bold text-stone-700 mb-2">🔒 관리자 인증</h3>
                 <p className="text-sm text-stone-500 mb-6 font-bold">과거 기록을 보려면 비밀번호를 입력하세요.</p>
 
